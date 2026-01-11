@@ -320,6 +320,12 @@ class MainActivity : AppCompatActivity(), RtcClient.StateListener {
         binding.controlPanel.visibility = View.VISIBLE
         binding.localVideoCard.visibility = View.VISIBLE
 
+        // Ensure overlay controls stay above the video SurfaceView
+        binding.callOverlayContainer.bringToFront()
+        binding.callInfoContainer.bringToFront()
+        binding.controlPanel.bringToFront()
+        binding.localVideoCard.bringToFront()
+
         // 启用挂断按钮
         binding.hangUpButton.isEnabled = true
 
@@ -727,10 +733,11 @@ class MainActivity : AppCompatActivity(), RtcClient.StateListener {
                     Log.d(TAG, "  - remoteVideoView size: ${binding.remoteVideoView.width}x${binding.remoteVideoView.height}")
                     Log.d(TAG, "  - deviceListPanel Z-order: ${binding.deviceListPanel.z}, remoteVideo Z-order: ${binding.remoteVideoView.z}")
                     
-                    // 强制确保视频视图在最前面
-                    binding.remoteVideoView.bringToFront()
-                    binding.localVideoView.bringToFront()
+                    // 强制确保控制层在SurfaceView之上
+                    binding.callOverlayContainer.bringToFront()
                     binding.callInfoContainer.bringToFront()
+                    binding.controlPanel.bringToFront()
+                    binding.localVideoCard.bringToFront()
                 }
                 "Connected - Receiving video"
             }
