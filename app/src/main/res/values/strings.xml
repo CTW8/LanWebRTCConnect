@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">webrtctest</string>
+    <string name="action_start_call">Start Call</string>
+    <string name="action_hang_up">Hang Up</string>
+    <string name="action_mic_on">Mic On</string>
+    <string name="action_mic_off">Mic Off</string>
+    <string name="action_switch_camera">Switch Camera</string>
+    <string name="action_start_hosting">Start Hosting</string>
+    <string name="action_connect">Connect</string>
+    <string name="status_idle">Waiting for a call</string>
+    <string name="status_connecting">Connecting...</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_disconnected">Call ended</string>
+    <string name="status_waiting_peer">Waiting for peer connection...</string>
+    <string name="status_signaling_connected">LAN signaling connected</string>
+    <string name="status_permission_required">Camera and microphone permissions are required.</string>
+    <string name="status_error">Something went wrong. Try again.</string>
+    <string name="error_ip_required">Please enter a valid IP address.</string>
+    <string name="permission_rationale">Camera and microphone access are required to capture audio and video.</string>
+    <string name="content_local_video">Local camera preview</string>
+    <string name="content_remote_video">Remote participant video</string>
+    <string name="label_connection_role">LAN Signaling</string>
+    <string name="hint_ip_address">Enter peer IP (e.g. 192.168.0.12)</string>
+</resources>
