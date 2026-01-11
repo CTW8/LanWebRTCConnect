@@ -6,6 +6,7 @@ import org.webrtc.RTCStatsCollectorCallback
 import org.webrtc.RTCStatsReport
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
+import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
 
 /**
@@ -56,8 +57,9 @@ class CallStatsCollector(private val listener: StatsListener) {
     }
 
     private var peerConnection: PeerConnection? = null
-    private val executor: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor()
+    private var executor: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor()
     private var isCollecting = false
+    private var statsTask: ScheduledFuture<*>? = null
 
     private var lastBytesSent: Long = 0
     private var lastBytesReceived: Long = 0
@@ -73,8 +75,13 @@ class CallStatsCollector(private val listener: StatsListener) {
         isCollecting = true
         lastTimestamp = System.currentTimeMillis()
 
+        if (executor.isShutdown || executor.isTerminated) {
+            executor = Executors.newSingleThreadScheduledExecutor()
+        }
+
         // 每2秒收集一次统计信息
-        executor.scheduleAtFixedRate({
+        statsTask?.cancel(false)
+        statsTask = executor.scheduleAtFixedRate({
             collectStats()
         }, 2, 2, TimeUnit.SECONDS)
 
@@ -89,7 +96,8 @@ class CallStatsCollector(private val listener: StatsListener) {
 
         isCollecting = false
         peerConnection = null
-        executor.shutdown()
+        statsTask?.cancel(false)
+        statsTask = null
 
         Log.d(TAG, "Stopped collecting call statistics")
     }
@@ -210,4 +218,3 @@ class CallStatsCollector(private val listener: StatsListener) {
         private const val TAG = "CallStatsCollector"
     }
 }
-
